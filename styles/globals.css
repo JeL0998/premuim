@@ -1,0 +1,33 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+
+/* Brand color */
+:root{ --brand: 6 182 212; } /* cyan, change freely */
+html,body{height:100%;}
+body{@apply antialiased bg-[#0a1220] text-white;}
+
+/* UI helpers */
+.card-surface{@apply bg-white/5;}
+.btn-brand{@apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium text-white; background: rgb(var(--brand));}
+.fade-edges{
+  mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent);
+  -webkit-mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent)
+}
+
+/* Fluid type steps */
+:root{
+  --s0:clamp(1rem,.95rem + .3vw,1.125rem);
+  --s1:clamp(1.35rem,1.1rem + 1vw,1.9rem);
+  --s2:clamp(2rem,1.6rem + 2.4vw,3.2rem);
+}
+
+/* Snap container */
+#snap{scroll-behavior:smooth; overscroll-behavior-y:contain; -webkit-overflow-scrolling:touch;}
+@media (min-width:1024px){
+  #snap{scrollbar-width:none;}
+  #snap::-webkit-scrollbar{display:none;}
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
